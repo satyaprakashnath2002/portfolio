@@ -101,3 +101,105 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:13px;text-align:center}
 .rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.on{opacity:1;transform:none}
 @media (max-width:760px){#mb{display:block}nav .lk{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--ln)}nav .lk.o{display:flex}nav .lk a{padding:12px}.ab{grid-template-columns:1fr}.st h3 small{float:none;display:block}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.st,.rv,.pc{opacity:1;transform:none}.ed .ln{clip-path:none}.ch{stroke-dashoffset:0}.br2 i b{width:var(--w)}.ring .v{stroke-dashoffset:3}.ar{opacity:.5}}
+/* Hero portrait layout */
+.hero { padding-top: 110px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, .85fr); gap: clamp(26px, 5vw, 64px); align-items: center; }
+.hero-copy { min-width: 0; }
+.hero h1 { font-size: clamp(42px, 5vw, 66px); line-height: 1.06; letter-spacing: -.055em; overflow-wrap: normal; }
+.hero .cmd { overflow-wrap: anywhere; }
+.hero-portrait { position: relative; justify-self: end; width: min(100%, 320px); padding: 12px; border: 1px solid color-mix(in srgb, var(--ac) 45%, var(--ln)); border-radius: 24px; background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 11%, var(--card)), var(--card) 58%); box-shadow: 0 24px 70px #0007, 0 0 48px color-mix(in srgb, var(--ac) 10%, transparent); }
+.portrait-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; background: var(--ln); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.portrait-caption { display: flex; align-items: center; gap: 9px; padding: 13px 4px 2px; color: var(--mut); font-size: 11px; line-height: 1.5; }
+.online-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 12px var(--ac); }
+.portrait-mark { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #ffffff44; border-radius: 12px; background: #07090dcc; color: var(--ac); font-size: 14px; backdrop-filter: blur(10px); }
+@media (max-width:760px) { .hero { min-height: auto; padding: 112px 0 60px; } .hero-grid { grid-template-columns: 1fr; gap: 34px; } .hero-portrait { justify-self: start; width: min(78%, 300px); } .hero .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width:420px) { .hero-portrait { width: 100%; } .hero h1 { font-size: clamp(39px, 12vw, 54px); } }
+/* Full viewport hero */
+.hero-shell { width: 100%; max-width: none; margin: 0; padding-inline: clamp(24px, 5vw, 96px); }
+.hero { min-height: calc(100svh - 62px); display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-content: stretch; padding: clamp(28px, 4vh, 54px) 0 clamp(28px, 4vh, 48px); }
+.hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: clamp(48px, 8vw, 150px); align-items: center; }
+.hero-copy { min-width: 0; }
+.hero h1 { max-width: 100%; font-size: clamp(52px, 6vw, 96px); line-height: 1.04; letter-spacing: -.06em; }
+.hero .role { max-width: 760px; }
+.hero .cta { margin-top: 30px; }
+.hero-portrait { position: relative; justify-self: end; width: min(100%, 520px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.portrait-frame { position: relative; width: 100%; height: clamp(360px, 68svh, 690px); aspect-ratio: auto; overflow: hidden; border-radius: 0; background: transparent; -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+.portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.portrait-caption { position: absolute; left: 24px; bottom: 30px; display: flex; align-items: center; gap: 9px; padding: 10px 0; color: #e6edf3; font-size: 12px; text-shadow: 0 1px 10px #000; }
+.hero .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 4vh, 42px); }
+@media (max-width: 760px) {
+  .hero-shell { padding-inline: 22px; }
+  .hero { min-height: auto; padding: 108px 0 52px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero h1 { font-size: clamp(44px, 10vw, 70px); }
+  .hero-portrait { justify-self: start; width: min(100%, 440px); }
+  .portrait-frame { height: min(65svh, 560px); }
+  .hero .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) { .hero-shell { padding-inline: 18px; } .hero .stats { gap: 10px; } }
+/* Keep the complete name on one line across screen sizes. */
+.hero h1 { max-width: none; white-space: nowrap; font-size: clamp(26px, 3.7vw, 72px); letter-spacing: -.07em; }
+
+/* Fit the transparent portrait without a rectangular photo background. */
+.hero-portrait { width: min(100%, 660px); }
+.portrait-frame { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.portrait-frame img { width: 100%; height: auto; max-height: 76svh; object-fit: contain; object-position: center bottom; }
+/* Resume-based certification cards and project details */
+.cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.cert-card { display: flex; gap: 16px; align-items: flex-start; min-height: 112px; padding: 20px; background: var(--card); border: 1px solid var(--ln); border-radius: 14px; }
+.cert-card > span { color: var(--ac); font-size: 13px; }
+.cert-card h3 { margin: 0; font-size: 15px; line-height: 1.5; }
+.project-source { display: inline-block; margin-top: 14px; color: var(--mut); font-size: 12px; }
+.journey-date { color: var(--ac); font-size: 13px; }
+#quality .card p { color: var(--mut); font-size: 14px; }
+#contact .url { color: var(--ac); }
+.contact-email, .contact-phone { color: var(--fg); }
+@media (max-width: 760px) { nav .lk a { padding: 12px; } }
+/* Progressive enhancement: keep the complete portfolio visible if client JS is unavailable. */
+.rv { opacity: 1; transform: none; }
+.st { opacity: 1; transform: none; }
+.ed .ln { clip-path: none; }
+.ch { stroke-dashoffset: 0; }
+.ar { opacity: .5; }
+.br2 i b { width: var(--w); }
+.ring .v { stroke-dashoffset: 3; }
+.pc { opacity: 1; transform: none; }
+.js-motion .rv { opacity: 0; transform: translateY(24px); }
+.js-motion .rv.on { opacity: 1; transform: none; }
+.js-motion .st { opacity: .25; transform: translateX(30px) scale(.97); }
+.js-motion .st.on { opacity: 1; transform: none; }
+.js-motion .ed .ln { clip-path: inset(0 100% 0 0); }
+.js-motion .ed.on .ln { clip-path: inset(0 0 0 0); }
+.js-motion .ch { stroke-dashoffset: 1; }
+.js-motion .on .ch { stroke-dashoffset: 0; }
+.js-motion .ar { opacity: 0; }
+.js-motion .on .ar { opacity: .5; }
+.js-motion .br2 i b { width: 0; }
+.js-motion .on .br2 i b { width: var(--w); }
+.js-motion .ring .v { stroke-dashoffset: 314; }
+.js-motion .on .ring .v { stroke-dashoffset: 3; }
+.js-motion .pc { opacity: 0; transform: rotateY(-75deg) translateX(80px); }
+.js-motion .rail.on .pc { opacity: 1; transform: none; }
+/* CSS-only motion fallback keeps the design animated when client effects are unavailable. */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-slide { from { opacity: .2; transform: translateX(34px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes reveal-card { from { opacity: 0; transform: rotateY(-55deg) translateX(44px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-portrait { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes reveal-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.rv { animation: reveal-up .8s cubic-bezier(.2,.8,.2,1) both; }
+.st { animation: reveal-slide .75s cubic-bezier(.2,.8,.2,1) both; }
+.pc { animation: reveal-card .8s cubic-bezier(.2,.8,.2,1) both; }
+.ed .ln { animation: reveal-line .7s steps(18) both; animation-delay: calc(var(--i, 0) * .12s); }
+.hero-portrait { animation: reveal-portrait .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero .stats > div { animation: reveal-up .7s cubic-bezier(.2,.8,.2,1) both; }
+.hero .stats > div:nth-child(2) { animation-delay: .08s; }
+.hero .stats > div:nth-child(3) { animation-delay: .16s; }
+.hero .stats > div:nth-child(4) { animation-delay: .24s; }
+@supports (animation-timeline: view()) {
+  .rv { animation-timeline: view(); animation-range: entry 0% entry 65%; }
+  .st { animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .pc { animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .ed .ln { animation-timeline: view(); animation-range: entry 0% entry 65%; }
+}
+.js-motion .rv, .js-motion .st, .js-motion .pc, .js-motion .ed .ln, .js-motion .hero-portrait, .js-motion .hero .stats > div { animation: none; }
